@@ -5,5 +5,6 @@ enum class Screen(val route: String) {
     Reminders("reminders"),
     Network("network"),
     GetText("get-text"),
+    PostText("post-text"),
     AboutDevice("about-device")
 }

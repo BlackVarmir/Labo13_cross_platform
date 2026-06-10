@@ -9,6 +9,7 @@ import ua.edu.chnu.labo13.ui.about.AboutPage
 import ua.edu.chnu.labo13.ui.gettext.GetTextPage
 import ua.edu.chnu.labo13.ui.home.HomePage
 import ua.edu.chnu.labo13.ui.network.NetworkPage
+import ua.edu.chnu.labo13.ui.posttext.PostTextPage
 import ua.edu.chnu.labo13.ui.reminders.RemindersPage
 
 @Composable
@@ -26,6 +27,7 @@ fun AppNavHost(
                 onRemindersButtonClick = { navController.navigate(Screen.Reminders.route) },
                 onNetworkButtonClick = { navController.navigate(Screen.Network.route) },
                 onGetTextButtonClick = { navController.navigate(Screen.GetText.route) },
+                onPostTextButtonClick = { navController.navigate(Screen.PostText.route) },
                 onAboutButtonClick = { navController.navigate(Screen.AboutDevice.route) },
             )
         }
@@ -44,6 +46,12 @@ fun AppNavHost(
 
         composable(Screen.GetText.route) {
             GetTextPage(
+                onUpButtonClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.PostText.route) {
+            PostTextPage(
                 onUpButtonClick = { navController.popBackStack() }
             )
         }

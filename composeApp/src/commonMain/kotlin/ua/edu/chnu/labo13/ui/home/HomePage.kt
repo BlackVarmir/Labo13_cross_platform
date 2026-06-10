@@ -26,6 +26,7 @@ fun HomePage(
     onRemindersButtonClick: () -> Unit,
     onNetworkButtonClick: () -> Unit,
     onGetTextButtonClick: () -> Unit,
+    onPostTextButtonClick: () -> Unit,
     onAboutButtonClick: () -> Unit,
 ) {
     Column {
@@ -34,6 +35,7 @@ fun HomePage(
             onRemindersButtonClick = onRemindersButtonClick,
             onNetworkButtonClick = onNetworkButtonClick,
             onGetTextButtonClick = onGetTextButtonClick,
+            onPostTextButtonClick = onPostTextButtonClick,
             onAboutButtonClick = onAboutButtonClick,
         )
     }
@@ -62,6 +64,7 @@ private fun ContentView(
     onRemindersButtonClick: () -> Unit,
     onNetworkButtonClick: () -> Unit,
     onGetTextButtonClick: () -> Unit,
+    onPostTextButtonClick: () -> Unit,
     onAboutButtonClick: () -> Unit,
 ) {
     Column(
@@ -96,6 +99,12 @@ private fun ContentView(
         ) {
             Text("GET as text")
         }
+        Button(
+            onClick = onPostTextButtonClick,
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        ) {
+            Text("POST as text")
+        }
         OutlinedButton(
             onClick = onAboutButtonClick,
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
@@ -112,6 +121,7 @@ private fun HomePreview() {
         onRemindersButtonClick = {},
         onNetworkButtonClick = {},
         onGetTextButtonClick = {},
+        onPostTextButtonClick = {},
         onAboutButtonClick = {},
     )
 }

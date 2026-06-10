@@ -29,6 +29,13 @@ interface ApiService {
      * without deserializing it, so the screen can show the raw text.
      */
     suspend fun getPostsRawText(): String
+
+    /**
+     * Lab 13: a plain POST call. Sends a new post as JSON and returns the
+     * response body verbatim, without deserializing it, so the screen can show
+     * the raw text the server sends back.
+     */
+    suspend fun createPostRawText(title: String, body: String): String
 }
 
 class ApiServiceImpl(
@@ -58,4 +65,10 @@ class ApiServiceImpl(
 
     override suspend fun getPostsRawText(): String =
         client.get("$baseUrl/posts").bodyAsText()
+
+    override suspend fun createPostRawText(title: String, body: String): String =
+        client.post("$baseUrl/posts") {
+            contentType(ContentType.Application.Json)
+            setBody(Post(title = title, body = body))
+        }.bodyAsText()
 }

@@ -20,6 +20,7 @@ import ua.edu.chnu.labo13.db.AppDatabase
 import ua.edu.chnu.labo13.ui.about.AboutViewModel
 import ua.edu.chnu.labo13.ui.gettext.GetTextViewModel
 import ua.edu.chnu.labo13.ui.network.NetworkViewModel
+import ua.edu.chnu.labo13.ui.posttext.PostTextViewModel
 import ua.edu.chnu.labo13.ui.reminders.RemindersViewModel
 
 /**
@@ -65,4 +66,5 @@ val appModule = module {
     viewModelOf(::RemindersViewModel)
     viewModelOf(::NetworkViewModel)
     viewModelOf(::GetTextViewModel)
+    viewModelOf(::PostTextViewModel)
 }

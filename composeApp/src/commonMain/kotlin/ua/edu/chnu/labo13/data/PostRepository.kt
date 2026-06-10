@@ -14,6 +14,9 @@ interface PostRepository {
 
     /** Lab 12: GET the posts list and return its raw body as plain text. */
     suspend fun getPostsText(): NetworkResult<String>
+
+    /** Lab 13: POST a new post and return the raw response body as plain text. */
+    suspend fun createPostText(title: String, body: String): NetworkResult<String>
 }
 
 class PostRepositoryImpl(
@@ -34,4 +37,7 @@ class PostRepositoryImpl(
 
     override suspend fun getPostsText(): NetworkResult<String> =
         networkResultOf { apiService.getPostsRawText() }
+
+    override suspend fun createPostText(title: String, body: String): NetworkResult<String> =
+        networkResultOf { apiService.createPostRawText(title, body) }
 }
