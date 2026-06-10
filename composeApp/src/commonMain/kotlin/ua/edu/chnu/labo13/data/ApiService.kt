@@ -1,0 +1,61 @@
+package ua.edu.chnu.labo13.data
+
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.delete
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.put
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+
+/**
+ * Low-level networking layer: the actual API calls.
+ *
+ * [ApiServiceImpl] performs the four HTTP verbs against the test API using the
+ * shared [HttpClient]. The repository sits on top of this and isolates the
+ * ViewModel from Ktor entirely.
+ */
+interface ApiService {
+    suspend fun getPost(id: Int): Post
+    suspend fun createPost(post: Post): Post
+    suspend fun updatePost(post: Post): Post
+    suspend fun deletePost(id: Int)
+
+    /**
+     * Lab 12: a plain GET call that returns the response body verbatim,
+     * without deserializing it, so the screen can show the raw text.
+     */
+    suspend fun getPostsRawText(): String
+}
+
+class ApiServiceImpl(
+    private val client: HttpClient,
+) : ApiService {
+
+    private val baseUrl = "https://jsonplaceholder.typicode.com"
+
+    override suspend fun getPost(id: Int): Post =
+        client.get("$baseUrl/posts/$id").body()
+
+    override suspend fun createPost(post: Post): Post =
+        client.post("$baseUrl/posts") {
+            contentType(ContentType.Application.Json)
+            setBody(post)
+        }.body()
+
+    override suspend fun updatePost(post: Post): Post =
+        client.put("$baseUrl/posts/${post.id}") {
+            contentType(ContentType.Application.Json)
+            setBody(post)
+        }.body()
+
+    override suspend fun deletePost(id: Int) {
+        client.delete("$baseUrl/posts/$id")
+    }
+
+    override suspend fun getPostsRawText(): String =
+        client.get("$baseUrl/posts").bodyAsText()
+}
